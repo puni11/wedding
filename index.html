@@ -177,7 +177,182 @@
 
         #custom-lightbox { opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
         #custom-lightbox.active { opacity: 1; pointer-events: auto; }
+/* ===========================
+   NAVBAR
+=========================== */
 
+#main-nav{
+    transition: all .35s ease;
+}
+
+#nav-container{
+    transition: all .35s ease;
+}
+
+#main-nav.scrolled{
+    background:#263122;
+    box-shadow:0 8px 30px rgba(0,0,0,.25);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+}
+
+#main-nav.scrolled #nav-container{
+    margin-top:0;
+    padding-top:14px;
+    padding-bottom:14px;
+}
+
+
+/* ===========================
+   DESKTOP MENU
+=========================== */
+
+.links-capsule{
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+}
+
+
+/* ===========================
+   MOBILE MENU
+=========================== */
+
+#mobile-menu{
+
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+
+    transition:
+    opacity .35s ease,
+    visibility .35s ease;
+}
+
+#mobile-menu.active{
+
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+
+}
+
+
+/* ===========================
+   HAMBURGER ANIMATION
+=========================== */
+
+#mobile-menu-btn span{
+    transition:.3s ease;
+}
+
+#mobile-menu-btn.active #line-1{
+    transform:
+    rotate(45deg)
+    translateY(5px);
+}
+
+#mobile-menu-btn.active #line-2{
+    transform:
+    rotate(-45deg)
+    translateY(-5px);
+}
+
+
+/* ===========================
+   MOBILE LINKS
+=========================== */
+
+.mobile-link{
+
+    position:relative;
+
+    transition:.3s;
+}
+
+.mobile-link:hover{
+
+    color:#bef264;
+
+}
+
+.mobile-link::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:-6px;
+
+    width:0;
+
+    height:2px;
+
+    background:#bef264;
+
+    transition:.3s;
+
+    transform:translateX(-50%);
+}
+
+.mobile-link:hover::after{
+
+    width:100%;
+
+}
+
+
+/* ===========================
+   MOBILE RESPONSIVE
+=========================== */
+
+@media (max-width:1024px){
+
+    #nav-container{
+
+        margin-top:0;
+
+        padding:18px;
+
+    }
+
+    #mobile-menu{
+
+        padding:40px 20px;
+
+    }
+
+    #mobile-menu .mobile-link{
+
+        font-size:24px;
+
+        font-weight:600;
+
+    }
+
+}
+
+
+/* ===========================
+   SMALL DEVICES
+=========================== */
+
+@media (max-width:480px){
+
+    #nav-container{
+
+        padding:16px;
+
+    }
+
+    #mobile-menu .mobile-link{
+
+        font-size:22px;
+
+    }
+
+}
         .magnetic-btn {
             position: relative; display: inline-flex; align-items: center;
         }
@@ -247,53 +422,125 @@
 <div class="">
     
     <!-- Original main-nav container, kept fixed but with design updates -->
-    <nav class="fixed w-full z-50 transition-transform duration-500 top-0" id="main-nav">
-        <!-- Flex container for the nav bar elements, with large side margins and padding for space -->
-        <div class="mx-4 mt-4 lg:mx-8 lg:mt-6 py-4 px-10 flex justify-between items-center relative z-10">
-            
-            <!-- Left Section: Logo, completely updated to match the 'HTC | Homes of True Comfort' design -->
-            <a href="#" class="logo-container flex items-center gap-3">
-                <!-- HTC Text with large, bold font -->
-                <img src="khalsa.png" alt="logo_khalsa" class="h-14 w-14" />
-                
-                <!-- Vertical Line Separator with transparency -->
-                <div class="logo-separator w-px h-10 bg-white opacity-30 mx-1"></div>
-                
-                <!-- Tagline with small, two-line structure and specific uppercase styling -->
-                <div class="logo-tagline text-white font-sans text-xs leading-tight tracking-widest font-light uppercase">
-                    <span class="block">Khalsa Events</span>
-                    <span class="block">Since 1996</span>
-                </div>
-            </a>
+   <nav id="main-nav"
+    class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
 
-            <!-- Center Section: Menu links capsule (Only visible on large screens) -->
-            <div class="hidden lg:block">
-                <!-- Capsule container with frosted glass effect, border, and central text links -->
-                <div class="links-capsule rounded-full backdrop-blur-md bg-gray-700/30 px-16 py-4 flex items-center space-x-12 border border-white/10 shadow-lg">
-                    <a href="#" class="text-sm text-white font-sans font-medium hover:text-lime-300 transition-colors">About Us</a>
-                    <a href="#" class="text-sm text-white font-sans font-medium hover:text-lime-300 transition-colors">Services</a>
-                    <a href="#" class="text-sm text-white font-sans font-medium hover:text-lime-300 transition-colors">Portfolio</a>
-                    <a href="#" class="text-sm text-white font-sans font-medium hover:text-lime-300 transition-colors">Contact Us</a>
-                    <a href="#" class="text-sm text-white font-sans font-medium hover:text-lime-300 transition-colors">Questions</a>
-                </div>
+    <!-- Navbar -->
+    <div id="nav-container"
+        class="max-w-7xl mx-auto mt-4 px-5 lg:px-8 py-4 flex items-center justify-between transition-all duration-300">
+
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3 shrink-0">
+
+            <img src="logo.png"
+                alt="Khalsa Events"
+                class="w-14 h-14 object-contain">
+
+            <div class="w-px h-10 bg-white/30"></div>
+
+            <div class="text-white uppercase tracking-widest text-[11px] leading-tight">
+                <div>Khalsa Events</div>
+                <div>Since 1996</div>
             </div>
 
-            <!-- Right Section: Consultation button, updated to lime green 'Request Terms' -->
-            <div class="hidden lg:block magnetic-btn" data-cursor="hover">
-                <a href="#contact" class="magnetic-btn-inner inline-block bg-[#D9C27E] text-gray-950 px-10 py-3.5 rounded-full text-sm font-sans font-semibold transition-colors duration-300 hover:bg-lime-300">
-                    Request Terms
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex">
+
+            <div class="rounded-full bg-white/10 backdrop-blur-xl border border-white/10 px-12 py-4 flex items-center gap-10">
+
+                <a href="about.html"
+                    class="text-white hover:text-lime-300 duration-300">
+                    About Us
                 </a>
+
+                <a href="services.html"
+                    class="text-white hover:text-lime-300 duration-300">
+                    Services
+                </a>
+
+                <a href="portfolio.html"
+                    class="text-white hover:text-lime-300 duration-300">
+                    Portfolio
+                </a>
+
+                <a href="contact.html"
+                    class="text-white hover:text-lime-300 duration-300">
+                    Contact
+                </a>
+
             </div>
 
-            <!-- Mobile: Hamburger Menu Button (Kept and color adjusted to white for visibility) -->
-            <button class="lg:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 cursor-link z-50 group" id="mobile-menu-btn" data-cursor="hover">
-                <span class="w-6 h-px bg-white transition-all duration-300 group-hover:w-8"></span>
-                <span class="w-6 h-px bg-white transition-all duration-300 group-hover:w-4"></span>
-            </button>
         </div>
 
-    </nav>
+        <!-- Desktop Button -->
+        <div class="hidden lg:block">
 
+            <a href="contact.html"
+                class="bg-[#D9C27E] px-8 py-3 rounded-full font-semibold hover:bg-lime-300 transition">
+
+                Request Terms
+
+            </a>
+
+        </div>
+
+        <!-- Mobile Button -->
+
+        <button
+            id="mobile-menu-btn"
+            class="lg:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 relative z-[60]">
+
+            <span id="line-1"
+                class="w-7 h-0.5 bg-white transition-all duration-300"></span>
+
+            <span id="line-2"
+                class="w-7 h-0.5 bg-white transition-all duration-300"></span>
+
+        </button>
+
+    </div>
+
+    <!-- Mobile Menu -->
+
+    <div id="mobile-menu"
+        class="fixed inset-0 bg-[#263122] opacity-0 invisible pointer-events-none transition-all duration-300 z-50">
+
+        <div class="h-full flex flex-col justify-center items-center gap-8">
+
+            <a href="about.html"
+                class="mobile-link text-white text-2xl">
+                About Us
+            </a>
+
+            <a href="services.html"
+                class="mobile-link text-white text-2xl">
+                Services
+            </a>
+
+            <a href="portfolio.html"
+                class="mobile-link text-white text-2xl">
+                Portfolio
+            </a>
+
+            <a href="contact.html"
+                class="mobile-link text-white text-2xl">
+                Contact
+            </a>
+
+            <a href="contact.html"
+                class="mobile-link mt-6 bg-[#D9C27E] text-gray-900 px-8 py-3 rounded-full font-semibold">
+
+                Request Terms
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>      
 </div>
 
     <!-- SECTION 1: HERO -->
@@ -317,30 +564,18 @@
                 
             </div>
 
-            <div class=" max-w-4xl mb-12">
-                <h1 class="text-5xl font-serif leading-[1] text-ui-cream mb-6 hero-text split-lines cursor-text" data-cursor="text">
+            <div class=" max-w-4xl mb-8">
+                <h1 class="text-4xl sm:text-5xl font-serif leading-[1] text-ui-cream mb-6 hero-text split-lines cursor-text" data-cursor="text">
                     Healthy love.<br>
                     <span class="text-[#D9C27E] italic">Confident celebration.</span>
                 </h1>
-                <p class="text-lg lg:text-xl font-sans font-light text-ui-cream/80 max-w-2xl hero-text cursor-text" data-cursor="text">
+                <p class="text-sm lg:text-xl font-sans font-light text-ui-cream/80 max-w-2xl hero-text cursor-text" data-cursor="text">
                     End-to-end wedding planning &amp; production for Jaipur, Ajmer, Pushkar and beyond &mdash; every celebration crafted with heart.
                 </p>
             </div>
 
             <div class="w-full flex flex-col sm:flex-row justify-between items-stretch sm:items-end gap-6 hero-text">
 
-                <div class="nav-glass bg-white/10 border-white/20 rounded-2xl p-5 flex flex-col gap-3 w-full sm:w-auto">
-                    <div>
-                        <p class="text-3xl font-serif text-ui-cream leading-none">500+</p>
-                        <p class="text-[10px] font-sans tracking-[0.2em] uppercase text-ui-cream/60 mt-1">Celebrations Planned</p>
-                    </div>
-                    <div class="magnetic-btn" data-cursor="hover">
-                        <a href="https://wa.me/918905464094" class="magnetic-btn-inner inline-flex items-center gap-2 bg-ui-cream text-ui-dark rounded-full px-4 py-2 text-[11px] font-sans font-bold tracking-widest uppercase w-max cursor-link">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
-                            Chat on WhatsApp
-                        </a>
-                    </div>
-                </div>
 
                 <div class="magnetic-btn" data-cursor="hover">
                     <a href="#services" class="magnetic-btn-inner nav-glass bg-white/10 border-white/20 rounded-full pl-5 pr-2 py-2 flex items-center gap-4 cursor-link">
@@ -358,15 +593,15 @@
     </section>
 
     <!-- SECTION 2: MARQUEE BAR -->
-    <section class="border-y border-ui-dark/10 bg-white/40 py-4 overflow-hidden relative z-20">
+    <section class="border-y border-ui-dark/10 bg-white/40 py-2 overflow-hidden relative z-20">
         <div class="marquee-container text-xs font-sans font-bold tracking-[0.2em] uppercase text-ui-dark/70">
-            <div class="flex-shrink-0 flex items-center justify-around w-[100vw]">
+            <div class="flex-shrink-0 flex items-center justify-around ">
                 <span class="flex items-center gap-3"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8L12 2Z"/></svg> 25+ Years of Craft</span>
                 <span class="flex items-center gap-3"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8V16M8 12H16"/></svg> Every Event Type</span>
                 <span class="flex items-center gap-3"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41L12 22L3.41 13.41C2.63 12.63 2.19 11.57 2.19 10.47C2.19 8.16 4.06 6.29 6.37 6.29C7.47 6.29 8.53 6.73 9.31 7.51L12 10.2L14.69 7.51C15.47 6.73 16.53 6.29 17.63 6.29C19.94 6.29 21.81 8.16 21.81 10.47C21.81 11.57 21.37 12.63 20.59 13.41Z"/></svg> Vegetarian &amp; Vegan Menus</span>
                 <span class="flex items-center gap-3"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 7.61305 3.94821 5.32387 5.63553 3.63604C7.32285 1.94821 9.61305 1 12 1C14.3869 1 16.6771 1.94821 18.3645 3.63604C20.0518 5.32387 21 7.61305 21 10Z"/></svg> Trusted Vendor Network</span>
             </div>
-            <div class="flex-shrink-0 flex items-center justify-around w-[100vw]">
+            <div class="flex-shrink-0 flex items-center justify-around">
                 <span class="flex items-center gap-3"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8L12 2Z"/></svg> 25+ Years of Craft</span>
                 <span class="flex items-center gap-3"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8V16M8 12H16"/></svg> Every Event Type</span>
                 <span class="flex items-center gap-3"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41L12 22L3.41 13.41C2.63 12.63 2.19 11.57 2.19 10.47C2.19 8.16 4.06 6.29 6.37 6.29C7.47 6.29 8.53 6.73 9.31 7.51L12 10.2L14.69 7.51C15.47 6.73 16.53 6.29 17.63 6.29C19.94 6.29 21.81 8.16 21.81 10.47C21.81 11.57 21.37 12.63 20.59 13.41Z"/></svg> Vegetarian &amp; Vegan Menus</span>
@@ -433,11 +668,11 @@
         <img 
             src="f.png" 
             alt="Event Background" 
-            class="w-full h-full object-cover object-center grayscale opacity-5 mix-blend-multiply"
+            class="w-full h-full object-cover object-center grayscale opacity-10 mix-blend-multiply"
         >
     </div>
             <img 
-                src="https://images.pexels.com/photos/17000476/pexels-photo-17000476.jpeg" 
+                src="https://images.pexels.com/photos/30184716/pexels-photo-30184716.jpeg" 
                 alt="Khalsa Events Celebration" 
                 class="w-full h-full object-cover"
             >
@@ -608,7 +843,7 @@
         <!-- The background color acts as the thick dark frame seen in the design -->
         <div class="relative z-10 bg-[#333333] p-4 lg:p-4 shadow-2xl max-w-md w-full aspect-[4/5]">
             <img 
-                src="https://images.pexels.com/photos/17000464/pexels-photo-17000464.jpeg" 
+                src="https://images.pexels.com/photos/6405771/pexels-photo-6405771.jpeg" 
                 alt="Ravindra Singh - Khalsa Events" 
                 class="w-full h-full object-cover"
             >
@@ -624,7 +859,7 @@
                 <h2 class="text-h2 font-serif mb-6 leading-tight text-center">
                     Celebrations that care<br>for people and place.
                 </h2>
-                <p class="text-ui-light font-sans font-light mb-6 text-lg">
+                <p class="text-ui-light text-center font-sans font-light mb-6 text-lg">
                     Locally sourced by nature
                     Responsible by choice.
                 </p>
@@ -701,10 +936,11 @@
         <div class=" text-[#e8dac7] flex flex-col items-center justify-center relative p-8 min-h-[400px] overflow-hidden text-center">
             
             <div class="mb-8 flex flex-col items-center">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="mb-2 text-[#e8dac7]">
-                    <path d="M12 2L15 9L22 9L16.5 14L18.5 21L12 17L5.5 21L7.5 14L2 9L9 9L12 2Z"/>
-                </svg>
-                <span class="text-[8px] font-sans tracking-[0.3em] uppercase text-[#e8dac7]/80">Khalsa Events</span>
+                
+            <!-- HTC Text with large, bold font -->
+            <img src="khalsa.png" alt="logo_khalsa" class="h-14 w-14" />
+            
+         
             </div>
 
             <div class="flex items-center w-full justify-center gap-4 mb-2">
@@ -754,7 +990,7 @@
       <div class="h-32 md:h-40 flex items-center justify-center overflow-hidden">
   <h1
     id="heroText"
-    class="text-[#e8dac7] text-8xl md:text-[120px] leading-none drop-shadow-2xl transition-all duration-700 opacity-100 translate-y-0"
+    class="text-[#e8dac7] text-6xl md:text-[120px] leading-none drop-shadow-2xl transition-all duration-700 opacity-100 translate-y-0"
     style="font-family: 'Gotu', sans-serif;"
   >
     संग
@@ -852,7 +1088,7 @@ setInterval(() => {
                 </div>
 
                 <div class="snap-center shrink-0 w-[85vw] md:w-[calc(33.333%-1.33rem)] aspect-[3/4] md:h-[650px] relative group overflow-hidden bg-black cursor-pointer">
-                    <img src="https://images.unsplash.com/photo-1741441033511-2e8441b949fb?auto=format&fit=crop&q=80" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-80 group-hover:opacity-40" alt="Haldi and Mehendi decor">
+                    <img src="https://images.pexels.com/photos/7153785/pexels-photo-7153785.jpeg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-80 group-hover:opacity-40" alt="Haldi and Mehendi decor">
                     
                     <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                     
@@ -927,50 +1163,75 @@ setInterval(() => {
 
 
     <!-- SECTION 7: PROCESS TIMELINE -->
-    <section class="py-32 bg-ui-dark text-ui-cream relative" id="process">
-        <div class="container mx-auto px-6 lg:px-12 flex flex-col lg:flex-row gap-16">
-            <div class="lg:w-1/2" id="process-sticky">
-                <div class="flex flex-col lg:sticky top-30">
-                    <h3 class="text-xs font-sans font-bold tracking-[0.2em] text-ui-sage uppercase mb-6">Our Methodology</h3>
-                    <h2 class="text-h2 font-serif mb-6 leading-tight">
-                        The architecture<br>of a perfect event.
-                    </h2>
-                    <p class="text-ui-light font-sans font-light text-lg max-w-2xl">
-                        A systematic, stress-free approach refined over two decades of creating Jaipur's most memorable celebrations.
-                    </p>
-                    <img
-  src="barat.png"
-  alt="hand"
-  class="max-w-[420px] h-auto opacity-30"
-  style="filter: brightness(0) saturate(100%) invert(88%) sepia(18%) saturate(347%) hue-rotate(344deg) brightness(97%) contrast(91%);"
-/>
-                </div>
-            </div>
-
-            <div class="lg:w-1/2 space-y-32 py-16" id="process-steps">
-                <div class="process-step">
-                    <div class="text-ui-sage text-6xl font-serif mb-4">01</div>
-                    <h4 class="text-3xl font-serif mb-4">Discovery &amp; Vision</h4>
-                    <p class="font-sans font-light text-ui-light/80 leading-relaxed text-lg">We begin by understanding your exact desires. Whether it's a 500-pax royal wedding or an intimate haldi, we map out themes, venues, and budgets.</p>
-                </div>
-                <div class="process-step">
-                    <div class="text-ui-sage text-6xl font-serif mb-4">02</div>
-                    <h4 class="text-3xl font-serif mb-4">Design &amp; Planning</h4>
-                    <p class="font-sans font-light text-ui-light/80 leading-relaxed text-lg">Our team creates 3D renders, curates floral arrangements, selects lighting, and secures top-tier vendors including DJs, choreographers, and caterers.</p>
-                </div>
-                <div class="process-step">
-                    <div class="text-ui-sage text-6xl font-serif mb-4">03</div>
-                    <h4 class="text-3xl font-serif mb-4">Seamless Execution</h4>
-                    <p class="font-sans font-light text-ui-light/80 leading-relaxed text-lg">On the day, our hospitality team takes over. From guest management to fireworks and grand bride/groom entries, every minute is synchronized.</p>
-                </div>
-                <div class="process-step">
-                    <div class="text-ui-sage text-6xl font-serif mb-4">04</div>
-                    <h4 class="text-3xl font-serif mb-4">Lasting Memories</h4>
-                    <p class="font-sans font-light text-ui-light/80 leading-relaxed text-lg">We deliver custom hampers, ensure safe departures, and provide stunning videography and photography to capture the magic forever.</p>
-                </div>
+    <!-- SECTION 7: PROCESS TIMELINE -->
+<section class="py-16 lg:py-32 bg-ui-dark text-ui-cream relative" id="process">
+    <div class="container mx-auto px-6 lg:px-12 flex flex-col lg:flex-row gap-12 lg:gap-16">
+        
+        <!-- Left Sticky Section -->
+        <!-- Added mb-16 on mobile for spacing, and explicitly set z-index -->
+        <div class="lg:w-1/2 mb-12 lg:mb-0 relative z-10" id="process-sticky">
+            <!-- Explicitly added 'static' for mobile, and 'lg:sticky' for desktop. Changed top-30 (non-standard) to top-32 -->
+            <div class="flex flex-col static lg:sticky top-32 text-center lg:text-left">
+                <h3 class="text-xs font-sans font-bold tracking-[0.2em] text-ui-sage uppercase mb-4 lg:mb-6">
+                    Our Methodology
+                </h3>
+                
+                <h2 class="text-4xl lg:text-h2 font-serif mb-4 lg:mb-6 leading-tight">
+                    The architecture<br>of a perfect event.
+                </h2>
+                
+                <p class="text-ui-light font-sans font-light text-base lg:text-lg max-w-2xl mx-auto lg:mx-0">
+                    A systematic, stress-free approach refined over two decades of creating Jaipur's most memorable celebrations.
+                </p>
+                
+                <img
+                    src="barat.png"
+                    alt="hand"
+                    class="w-2/3 max-w-[420px] h-auto opacity-30 mt-8 mx-auto lg:mx-0"
+                    style="filter: brightness(0) saturate(100%) invert(88%) sepia(18%) saturate(347%) hue-rotate(344deg) brightness(97%) contrast(91%);"
+                />
             </div>
         </div>
-    </section>
+
+        <!-- Right Scrolling Section (Steps) -->
+        <!-- Added relative z-20 to ensure it behaves correctly in the stacking context -->
+        <div class="lg:w-1/2 space-y-16 lg:space-y-32 py-4 lg:py-16 relative z-20" id="process-steps">
+            
+            <div class="process-step text-center lg:text-left">
+                <div class="text-ui-sage text-5xl lg:text-6xl font-serif mb-2 lg:mb-4">01</div>
+                <h4 class="text-2xl lg:text-3xl font-serif mb-3 lg:mb-4">Discovery &amp; Vision</h4>
+                <p class="font-sans font-light text-ui-light/80 leading-relaxed text-base lg:text-lg">
+                    We begin by understanding your exact desires. Whether it's a 500-pax royal wedding, an intimate haldi or the office celebrations, we map out themes, venues, and budgets.
+                </p>
+            </div>
+            
+            <div class="process-step text-center lg:text-left">
+                <div class="text-ui-sage text-5xl lg:text-6xl font-serif mb-2 lg:mb-4">02</div>
+                <h4 class="text-2xl lg:text-3xl font-serif mb-3 lg:mb-4">Design &amp; Planning</h4>
+                <p class="font-sans font-light text-ui-light/80 leading-relaxed text-base lg:text-lg">
+                    Our team creates 3D renders, curates floral arrangements, selects lighting, and secures top-tier vendors including DJs, choreographers, and caterers.
+                </p>
+            </div>
+            
+            <div class="process-step text-center lg:text-left">
+                <div class="text-ui-sage text-5xl lg:text-6xl font-serif mb-2 lg:mb-4">03</div>
+                <h4 class="text-2xl lg:text-3xl font-serif mb-3 lg:mb-4">Seamless Execution</h4>
+                <p class="font-sans font-light text-ui-light/80 leading-relaxed text-base lg:text-lg">
+                    On the day, our hospitality team takes over. From guest management to fireworks and grand bride/groom or VIPs entries, every minute is synchronized.
+                </p>
+            </div>
+            
+            <div class="process-step text-center lg:text-left">
+                <div class="text-ui-sage text-5xl lg:text-6xl font-serif mb-2 lg:mb-4">04</div>
+                <h4 class="text-2xl lg:text-3xl font-serif mb-3 lg:mb-4">Lasting Memories</h4>
+                <p class="font-sans font-light text-ui-light/80 leading-relaxed text-base lg:text-lg">
+                    We deliver custom hampers, ensure safe departures, and provide stunning videography and photography to capture the magic forever.
+                </p>
+            </div>
+            
+        </div>
+    </div>
+</section>
 
     <!-- SECTION 8: FULLSCREEN VIDEO MODAL -->
     <section class="h-[110vh] w-full relative overflow-hidden flex items-center justify-center cursor-link" data-cursor="hover" id="video-section">
@@ -1018,7 +1279,7 @@ setInterval(() => {
             <!-- Top Left: Color Image -->
             <div class="col-span-1 row-span-1 relative group cursor-pointer overflow-hidden">
                 <img 
-                    src="https://images.unsplash.com/photo-1610173826608-bd1f53a52db1?w=800&auto=format&fit=crop&q=80" 
+                    src="https://images.pexels.com/photos/6405727/pexels-photo-6405727.jpeg" 
                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" 
                     alt="Event decor detail"
                 >
@@ -1074,7 +1335,7 @@ setInterval(() => {
 
     </div>
 </section>
-<section class="flex flex-col lg:flex-row w-full min-h-screen overflow-hidden font-serif">
+<section class="flex flex-col lg:flex-row w-full min-h-screen overflow-hidden font-serif mt-2">
     
     <!-- Left Column: Sage/Olive Background with Content -->
     <div class="w-full lg:w-[58%] bg-[#263122] flex flex-col items-center justify-center py-16 px-6 lg:px-12 relative z-10">
@@ -1111,9 +1372,9 @@ setInterval(() => {
     <div class="w-full lg:w-[42%] h-[60vh] lg:h-auto relative overflow-hidden bg-gray-900">
         <!-- Close up event/portrait shot in B&W -->
         <img 
-            src="https://images.pexels.com/photos/17000478/pexels-photo-17000478.jpeg" 
+            src="https://images.pexels.com/photos/13734975/pexels-photo-13734975.jpeg" 
             alt="Event Atmosphere Black and White" 
-            class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 brightness-90"
+            class="absolute inset-0 w-full h-full object-cover "
         >
     </div>
 
@@ -1184,14 +1445,14 @@ setInterval(() => {
             <h3 class="text-[10px] font-sans font-bold tracking-[0.2em] text-ui-dark/40 uppercase">Featured In &amp; Recognized By</h3>
         </div>
         <div class="marquee-container text-ui-dark/30 hover:text-ui-dark/60 transition-colors duration-500">
-            <div class="flex-shrink-0 flex items-center justify-around w-[100vw] text-3xl font-serif">
+            <div class="flex-shrink-0 flex items-center gap-8 justify-around text-3xl font-serif">
                 <span>Vogue Weddings</span>
                 <span>The Knot</span>
                 <span>WedMeGood</span>
                 <span>WeddingSutra</span>
                 <span>Rajasthan Elite</span>
             </div>
-            <div class="flex-shrink-0 flex items-center justify-around w-[100vw] text-3xl font-serif">
+            <div class="flex-shrink-0 flex items-center gap-8 justify-around text-3xl font-serif">
                 <span>Vogue Weddings</span>
                 <span>The Knot</span>
                 <span>WedMeGood</span>
@@ -1215,9 +1476,9 @@ setInterval(() => {
     </section>
 
     <!-- SECTION 13: CONTACT & MAP -->
-    <section class="py-32 bg-ui-dark text-ui-cream relative" id="contact">
+    <section class=" bg-ui-dark text-ui-cream relative" id="contact">
         <div class="container mx-auto px-6 lg:px-12 flex flex-col lg:flex-row gap-16">
-            <div class="lg:w-1/2 gs-fade-up">
+            <div class="lg:w-1/2 gs-fade-up py-32">
                 <h3 class="text-xs font-sans font-bold tracking-[0.2em] text-ui-sage uppercase mb-4">Connect</h3>
                 <h2 class="text-h2 font-serif mb-8 leading-tight">Begin your journey.</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12">
@@ -1263,12 +1524,12 @@ setInterval(() => {
                 </form>
             </div>
 
-            <div class="lg:w-1/2 h-[500px] lg:h-auto rounded-3xl overflow-hidden gs-scale-in border border-ui-light/10 p-2 bg-white/5">
+            <div class="lg:w-1/2 h-[500px] lg:h-auto overflow-hidden gs-scale-in ">
                 <iframe
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.8761013!2d75.7571506!3d26.8761013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db50db29e7257%3A0x57dea2851d9669d9!2sKhalsa%20Events!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
                     width="100%"
                     height="100%"
-                    style="border:0; filter: grayscale(100%) invert(90%) contrast(80%); border-radius: 1.5rem;"
+                    style="border:0; filter: grayscale(100%) invert(90%) contrast(80%);"
                     allowfullscreen=""
                     loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade">
@@ -1282,7 +1543,19 @@ setInterval(() => {
         <div class="container mx-auto px-6 lg:px-12">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
                 <div class="lg:col-span-2">
-                    <h2 class="text-4xl font-serif mb-6 tracking-wide">KHALSA EVENTS</h2>
+                     <a href="#" class="logo-container flex items-center gap-3">
+            <!-- HTC Text with large, bold font -->
+            <img src="logo.png" alt="logo_khalsa" class="h-14 w-14" />
+            
+            <!-- Vertical Line Separator -->
+            <div class="logo-separator w-px h-10 bg-[#263122] opacity-30 mx-1"></div>
+            
+            <!-- Tagline -->
+            <div class="logo-tagline text-white font-sans text-xs leading-tight tracking-widest text-[#263122] uppercase">
+                <span class="block">Khalsa Events</span>
+                <span class="block">Since 1996</span>
+            </div>
+        </a>
                     <p class="font-sans font-light text-ui-dark/70 max-w-sm mb-8 text-lg">
                         Crafting every celebration with heart since 1996. Where dreams become reality.
                     </p>
@@ -1330,7 +1603,61 @@ setInterval(() => {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const line1 = document.getElementById("line-1");
+    const line2 = document.getElementById("line-2");
+    const mobileLinks = document.querySelectorAll(".mobile-link");
 
+    function openMenu() {
+        mobileMenu.classList.remove("opacity-0", "pointer-events-none");
+        line1.classList.add("rotate-45", "translate-y-[3px]");
+        line2.classList.add("-rotate-45", "-translate-y-[3px]");
+        document.body.classList.add("overflow-hidden");
+    }
+
+    function closeMenu() {
+        mobileMenu.classList.add("opacity-0", "pointer-events-none");
+        line1.classList.remove("rotate-45", "translate-y-[3px]");
+        line2.classList.remove("-rotate-45", "-translate-y-[3px]");
+        document.body.classList.remove("overflow-hidden");
+    }
+
+    function toggleMenu() {
+        if (mobileMenu.classList.contains("opacity-0")) {
+            openMenu();
+        } else {
+            closeMenu();
+        }
+    }
+
+    mobileMenuBtn.addEventListener("click", toggleMenu);
+
+    mobileLinks.forEach(link => {
+        link.addEventListener("click", closeMenu);
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener("click", (e) => {
+        if (
+            !mobileMenu.contains(e.target) &&
+            !mobileMenuBtn.contains(e.target) &&
+            !mobileMenu.classList.contains("opacity-0")
+        ) {
+            closeMenu();
+        }
+    });
+
+    // Close menu on Escape key
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            closeMenu();
+        }
+    });
+});
+</script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             gsap.registerPlugin(ScrollTrigger);
@@ -1531,23 +1858,56 @@ setInterval(() => {
                     window._hsResize = setTimeout(() => { buildHorizontalScroll(); ScrollTrigger.refresh(); }, 200);
                 });
             }
+// Create a GSAP matchMedia instance
+let mm = gsap.matchMedia();
 
-            /* 8. PINNED PROCESS SECTION */
-            ScrollTrigger.create({
-                trigger: "#process",
-                start: "top top",
-                end: "bottom bottom",
-                pin: "#process-sticky",
-                pinSpacing: false
-            });
+// DESKTOP & TABLET LANDSCAPE (1024px and wider)
+mm.add("(min-width: 1024px)", () => {
+    // 1. Pin the left section on desktop
+    ScrollTrigger.create({
+        trigger: "#process",
+        start: "top top",
+        end: "bottom bottom",
+        pin: "#process-sticky",
+        pinSpacing: false
+    });
 
-            gsap.utils.toArray('.process-step').forEach(step => {
-                gsap.from(step, {
-                    scrollTrigger: { trigger: step, start: "top center", end: "center center", scrub: true },
-                    opacity: 0.2, x: 50
-                });
-            });
+    // 2. Animate the steps sliding in from the right
+    gsap.utils.toArray('.process-step').forEach(step => {
+        gsap.from(step, {
+            scrollTrigger: { 
+                trigger: step, 
+                start: "top center", 
+                end: "center center", 
+                scrub: true 
+            },
+            opacity: 0.2, 
+            x: 50 // Slide in horizontally
+        });
+    });
+});
 
+// MOBILE & TABLET PORTRAIT (Less than 1024px)
+mm.add("(max-width: 1023px)", () => {
+    // Notice: We completely omit the ScrollTrigger.create() pinning code here!
+    // This allows the left side to scroll away naturally, fixing the overlap.
+
+    // We can still keep a subtle animation for the steps on mobile, 
+    // but animating 'y' instead of 'x' prevents horizontal scrollbars.
+    gsap.utils.toArray('.process-step').forEach(step => {
+        gsap.from(step, {
+            scrollTrigger: { 
+                trigger: step, 
+                start: "top 85%", // Starts a bit lower on the screen for mobile
+                end: "center center", 
+                scrub: true 
+            },
+            opacity: 0.2, 
+            y: 30 // Slide up slightly instead of horizontally
+        });
+    });
+});
+           
             /* 9. PARALLAX VIDEO SECTION */
             gsap.to('.gs-parallax-bg img', {
                 scrollTrigger: { trigger: '#video-section', start: "top bottom", end: "bottom top", scrub: true },
