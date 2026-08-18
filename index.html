@@ -177,182 +177,7 @@
 
         #custom-lightbox { opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
         #custom-lightbox.active { opacity: 1; pointer-events: auto; }
-/* ===========================
-   NAVBAR
-=========================== */
 
-#main-nav{
-    transition: all .35s ease;
-}
-
-#nav-container{
-    transition: all .35s ease;
-}
-
-#main-nav.scrolled{
-    background:#263122;
-    box-shadow:0 8px 30px rgba(0,0,0,.25);
-    backdrop-filter:blur(18px);
-    -webkit-backdrop-filter:blur(18px);
-}
-
-#main-nav.scrolled #nav-container{
-    margin-top:0;
-    padding-top:14px;
-    padding-bottom:14px;
-}
-
-
-/* ===========================
-   DESKTOP MENU
-=========================== */
-
-.links-capsule{
-    backdrop-filter:blur(16px);
-    -webkit-backdrop-filter:blur(16px);
-}
-
-
-/* ===========================
-   MOBILE MENU
-=========================== */
-
-#mobile-menu{
-
-    opacity:0;
-    visibility:hidden;
-    pointer-events:none;
-
-    transition:
-    opacity .35s ease,
-    visibility .35s ease;
-}
-
-#mobile-menu.active{
-
-    opacity:1;
-    visibility:visible;
-    pointer-events:auto;
-
-}
-
-
-/* ===========================
-   HAMBURGER ANIMATION
-=========================== */
-
-#mobile-menu-btn span{
-    transition:.3s ease;
-}
-
-#mobile-menu-btn.active #line-1{
-    transform:
-    rotate(45deg)
-    translateY(5px);
-}
-
-#mobile-menu-btn.active #line-2{
-    transform:
-    rotate(-45deg)
-    translateY(-5px);
-}
-
-
-/* ===========================
-   MOBILE LINKS
-=========================== */
-
-.mobile-link{
-
-    position:relative;
-
-    transition:.3s;
-}
-
-.mobile-link:hover{
-
-    color:#bef264;
-
-}
-
-.mobile-link::after{
-
-    content:"";
-
-    position:absolute;
-
-    left:50%;
-
-    bottom:-6px;
-
-    width:0;
-
-    height:2px;
-
-    background:#bef264;
-
-    transition:.3s;
-
-    transform:translateX(-50%);
-}
-
-.mobile-link:hover::after{
-
-    width:100%;
-
-}
-
-
-/* ===========================
-   MOBILE RESPONSIVE
-=========================== */
-
-@media (max-width:1024px){
-
-    #nav-container{
-
-        margin-top:0;
-
-        padding:18px;
-
-    }
-
-    #mobile-menu{
-
-        padding:40px 20px;
-
-    }
-
-    #mobile-menu .mobile-link{
-
-        font-size:24px;
-
-        font-weight:600;
-
-    }
-
-}
-
-
-/* ===========================
-   SMALL DEVICES
-=========================== */
-
-@media (max-width:480px){
-
-    #nav-container{
-
-        padding:16px;
-
-    }
-
-    #mobile-menu .mobile-link{
-
-        font-size:22px;
-
-    }
-
-}
         .magnetic-btn {
             position: relative; display: inline-flex; align-items: center;
         }
@@ -376,6 +201,291 @@
         img { color: transparent; }
         img.img-loaded { color: inherit; }
     </style>
+<style>
+
+#main-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 200;
+
+    background: transparent;
+
+    transition:
+        background-color .35s ease,
+        box-shadow .35s ease,
+        backdrop-filter .35s ease;
+}
+
+
+/* Desktop after scroll */
+
+#main-nav.scrolled {
+    background: rgba(38, 49, 34, .96);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+
+#nav-container {
+    max-width: 1280px;
+    margin: 16px auto 0;
+
+    padding: 16px 32px;
+
+    transition:
+        margin .35s ease,
+        padding .35s ease;
+}
+
+
+#main-nav.scrolled #nav-container {
+    margin-top: 0;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+
+/* =========================================================
+   MOBILE NAVBAR
+========================================================= */
+
+@media (max-width: 1024px) {
+
+    #main-nav {
+        background: #263122;
+
+        box-shadow: 0 6px 25px rgba(0, 0, 0, .2);
+
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+    }
+
+    #main-nav.scrolled {
+        background: #263122;
+    }
+
+    #nav-container {
+        margin-top: 0;
+        padding: 10px 16px;
+    }
+
+    #nav-container img {
+        width: 48px;
+        height: 48px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+#mobile-menu {
+    position: fixed;
+    inset: 0;
+
+    width: 100vw;
+    height: 100dvh;
+
+    background: #263122;
+
+    z-index: 100;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-100%);
+
+    transition:
+        opacity .35s ease,
+        transform .45s cubic-bezier(.19,1,.22,1),
+        visibility .35s ease;
+}
+
+
+#mobile-menu.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+
+.mobile-menu-inner {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 28px;
+
+    padding: 80px 20px 40px;
+}
+
+
+/* =========================================================
+   HAMBURGER
+========================================================= */
+
+#mobile-menu-btn {
+    display: none;
+
+    position: relative;
+    z-index: 200;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+    margin: 0;
+
+    border: 0;
+    background: transparent;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+
+    cursor: pointer;
+}
+
+#mobile-menu-btn span {
+    display: block;
+
+    position: absolute;
+
+    width: 28px;
+    height: 2px;
+
+    left: 8px;
+
+    background: #fff;
+
+    transform-origin: center;
+
+    transition:
+        transform .3s ease,
+        opacity .3s ease;
+}
+
+#mobile-menu-btn #line-1 {
+    transform: translateY(-4px);
+}
+
+#mobile-menu-btn #line-2 {
+    transform: translateY(4px);
+}
+
+
+/* HAMBURGER -> X */
+
+#mobile-menu-btn.active #line-1 {
+    transform: rotate(45deg);
+}
+
+#mobile-menu-btn.active #line-2 {
+    transform: rotate(-45deg);
+}
+
+
+/* MOBILE ONLY */
+
+@media (max-width: 1023px) {
+
+    #mobile-menu-btn {
+        display: flex;
+    }
+
+}
+
+
+/* NEVER SHOW ON DESKTOP */
+
+@media (min-width: 1024px) {
+
+    #mobile-menu-btn {
+        display: none !important;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE LINKS
+========================================================= */
+
+.mobile-link {
+    position: relative;
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 24px;
+    font-weight: 500;
+
+    transition: color .3s ease;
+}
+
+
+.mobile-link:hover {
+    color: #bef264;
+}
+
+
+.mobile-link::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: -7px;
+
+    width: 0;
+    height: 2px;
+
+    background: #bef264;
+
+    transform: translateX(-50%);
+
+    transition: width .3s ease;
+}
+
+
+.mobile-link:hover::after {
+    width: 100%;
+}
+
+
+@media (max-width: 480px) {
+
+    #nav-container {
+        padding: 8px 14px;
+    }
+
+    #nav-container img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .mobile-link {
+        font-size: 22px;
+    }
+
+}
+
+</style>
 
     <script type="application/ld+json">
     {
@@ -420,65 +530,102 @@
 
    <!-- Page background context, matching the dark tone of the design -->
 <div class="">
-    
-    <!-- Original main-nav container, kept fixed but with design updates -->
-   <nav id="main-nav"
-    class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+<nav id="main-nav">
 
-    <!-- Navbar -->
     <div id="nav-container"
-        class="max-w-7xl mx-auto mt-4 px-5 lg:px-8 py-4 flex items-center justify-between transition-all duration-300">
+         class="flex items-center justify-between">
 
-        <!-- Logo -->
-        <a href="index.html" class="flex items-center gap-3 shrink-0">
 
-            <img src="logo.png"
+        <!-- LOGO -->
+
+        <a href="index.html"
+           class="flex items-center gap-3 shrink-0">
+
+            <img
+                src="logo.png"
                 alt="Khalsa Events"
-                class="w-14 h-14 object-contain">
+                class="w-14 h-14 object-contain"
+            >
 
             <div class="w-px h-10 bg-white/30"></div>
 
             <div class="text-white uppercase tracking-widest text-[11px] leading-tight">
+
                 <div>Khalsa Events</div>
+
                 <div>Since 1996</div>
+
             </div>
 
         </a>
 
-        <!-- Desktop Menu -->
+
+        <!-- DESKTOP MENU -->
+
         <div class="hidden lg:flex">
 
-            <div class="rounded-full bg-white/10 backdrop-blur-xl border border-white/10 px-12 py-4 flex items-center gap-10">
+            <div
+                class="rounded-full
+                       bg-white/10
+                       backdrop-blur-xl
+                       border border-white/10
+                       px-12 py-4
+                       flex items-center gap-10">
 
-                <a href="about.html"
-                    class="text-white hover:text-lime-300 duration-300">
+
+                <a
+                    href="about.html"
+                    class="text-white hover:text-lime-300 transition duration-300">
+
                     About Us
+
                 </a>
 
-                <a href="services.html"
-                    class="text-white hover:text-lime-300 duration-300">
+
+                <a
+                    href="services.html"
+                    class="text-white hover:text-lime-300 transition duration-300">
+
                     Services
+
                 </a>
 
-                <a href="portfolio.html"
-                    class="text-white hover:text-lime-300 duration-300">
+
+                <a
+                    href="portfolio.html"
+                    class="text-white hover:text-lime-300 transition duration-300">
+
                     Portfolio
+
                 </a>
 
-                <a href="contact.html"
-                    class="text-white hover:text-lime-300 duration-300">
+
+                <a
+                    href="contact.html"
+                    class="text-white hover:text-lime-300 transition duration-300">
+
                     Contact
+
                 </a>
 
             </div>
 
         </div>
 
-        <!-- Desktop Button -->
+
+        <!-- DESKTOP CTA -->
+
         <div class="hidden lg:block">
 
-            <a href="contact.html"
-                class="bg-[#D9C27E] px-8 py-3 rounded-full font-semibold hover:bg-lime-300 transition">
+            <a
+                href="contact.html"
+                class="bg-[#D9C27E]
+                       text-gray-900
+                       px-8 py-3
+                       rounded-full
+                       font-semibold
+                       hover:bg-lime-300
+                       transition">
 
                 Request Terms
 
@@ -486,62 +633,92 @@
 
         </div>
 
-        <!-- Mobile Button -->
+
+        <!-- MOBILE HAMBURGER -->
 
         <button
             id="mobile-menu-btn"
-            class="lg:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 relative z-[60]">
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            class="lg:hidden">
 
-            <span id="line-1"
-                class="w-7 h-0.5 bg-white transition-all duration-300"></span>
+            <span id="line-1"></span>
 
-            <span id="line-2"
-                class="w-7 h-0.5 bg-white transition-all duration-300"></span>
+            <span id="line-2"></span>
 
         </button>
 
     </div>
 
-    <!-- Mobile Menu -->
+</nav>
 
-    <div id="mobile-menu"
-        class="fixed inset-0 bg-[#263122] opacity-0 invisible pointer-events-none transition-all duration-300 z-50">
 
-        <div class="h-full flex flex-col justify-center items-center gap-8">
+<!-- =========================================================
+     MOBILE MENU
+     IMPORTANT: OUTSIDE NAV
+========================================================= -->
 
-            <a href="about.html"
-                class="mobile-link text-white text-2xl">
-                About Us
-            </a>
+<div id="mobile-menu">
 
-            <a href="services.html"
-                class="mobile-link text-white text-2xl">
-                Services
-            </a>
+    <div class="mobile-menu-inner">
 
-            <a href="portfolio.html"
-                class="mobile-link text-white text-2xl">
-                Portfolio
-            </a>
 
-            <a href="contact.html"
-                class="mobile-link text-white text-2xl">
-                Contact
-            </a>
+        <a
+            href="about.html"
+            class="mobile-link">
 
-            <a href="contact.html"
-                class="mobile-link mt-6 bg-[#D9C27E] text-gray-900 px-8 py-3 rounded-full font-semibold">
+            About Us
 
-                Request Terms
+        </a>
 
-            </a>
 
-        </div>
+        <a
+            href="services.html"
+            class="mobile-link">
+
+            Services
+
+        </a>
+
+
+        <a
+            href="portfolio.html"
+            class="mobile-link">
+
+            Portfolio
+
+        </a>
+
+
+        <a
+            href="contact.html"
+            class="mobile-link">
+
+            Contact
+
+        </a>
+
+
+        <a
+            href="contact.html"
+            class="mobile-link mt-4
+                   bg-[#D9C27E]
+                   text-gray-900
+                   px-8 py-3
+                   rounded-full
+                   font-semibold
+                   hover:bg-lime-300
+                   transition">
+
+            Request Terms
+
+        </a>
 
     </div>
 
-</nav>      
 </div>
+
 
     <!-- SECTION 1: HERO -->
     <section class="relative w-full min-h-screen flex flex-col overflow-hidden bg-ui-dark" id="hero">
@@ -577,17 +754,41 @@
             <div class="w-full flex flex-col sm:flex-row justify-between items-stretch sm:items-end gap-6 hero-text">
 
 
-                <div class="magnetic-btn" data-cursor="hover">
-                    <a href="#services" class="magnetic-btn-inner nav-glass bg-white/10 border-white/20 rounded-full pl-5 pr-2 py-2 flex items-center gap-4 cursor-link">
-                        <span class="text-left">
-                            <span class="block text-sm font-sans font-semibold text-ui-cream">Services &amp; Pricing</span>
-                            <span class="block text-[11px] font-sans text-ui-cream/60">See what's included</span>
-                        </span>
-                        <span class="w-9 h-9 rounded-full bg-ui-cream text-ui-dark flex items-center justify-center shrink-0">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
-                        </span>
-                    </a>
-                </div>
+
+    <a
+        href="services.html"
+        class=" nav-glass bg-white/10 border-white/20 rounded-full pl-5 pr-2 py-2 flex items-center gap-4 cursor-link"
+    >
+
+        <span class="text-left">
+
+            <span class="block text-sm font-sans font-semibold text-ui-cream">
+                Services &amp; Pricing
+            </span>
+
+            <span class="block text-[11px] font-sans text-ui-cream/60">
+                See what's included
+            </span>
+
+        </span>
+
+        <span class="w-9 h-9 rounded-full bg-ui-cream text-ui-dark flex items-center justify-center shrink-0">
+
+            <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+            >
+                <path d="M7 17L17 7M17 7H8M17 7V16"/>
+            </svg>
+
+        </span>
+
+    </a>
+
             </div>
         </div>
     </section>
@@ -654,7 +855,7 @@
 
             <!-- Call to Action -->
             <div class="mt-auto">
-                <a href="#services" class="inline-block bg-[#2f5c33] text-white px-8 py-4 rounded-full text-xs font-sans font-bold tracking-[0.15em] uppercase hover:bg-gray-900 transition-colors shadow-lg">
+                <a href="services.html" class="inline-block bg-[#2f5c33] text-white px-8 py-4 rounded-full text-xs font-sans font-bold tracking-[0.15em] uppercase hover:bg-gray-900 transition-colors shadow-lg">
                     Explore Services
                 </a>
             </div>
@@ -864,7 +1065,7 @@
                     Responsible by choice.
                 </p>
                 <div class="magnetic-btn" data-cursor="hover">
-                    <a href="#about" class="magnetic-btn-inner bg-ui-cream text-ui-dark px-8 py-3 rounded-full text-xs font-sans font-bold tracking-[0.15em] uppercase hover:bg-white transition-colors inline-block">
+                    <a href="about.html" class="magnetic-btn-inner bg-ui-cream text-ui-dark px-8 py-3 rounded-full text-xs font-sans font-bold tracking-[0.15em] uppercase hover:bg-white transition-colors inline-block">
                         Learn Our Story
                     </a>
                 </div>
@@ -1083,7 +1284,7 @@ setInterval(() => {
                             <li>&bull; Choreographer & Bride/Groom Entry</li>
                             <li>&bull; Hospitality & Hampers</li>
                         </ul>
-                        <button class="border-b border-[#c1a792] text-[#c1a792] pb-1 text-xs font-bold tracking-[0.15em] uppercase hover:text-white transition-colors">Inquire Now</button>
+                        <a href="contact.html" class="border-b border-[#c1a792] text-[#c1a792] pb-1 text-xs font-bold tracking-[0.15em] uppercase hover:text-white transition-colors">Inquire Now</a>
                     </div>
                 </div>
 
@@ -1106,7 +1307,7 @@ setInterval(() => {
                             <li>&bull; Videography</li>
                             <li>&bull; Seamless Execution</li>
                         </ul>
-                        <button class="border-b border-[#c1a792] text-[#c1a792] pb-1 text-xs font-bold tracking-[0.15em] uppercase hover:text-white transition-colors">Inquire Now</button>
+                        <a href="contact.html" class="border-b border-[#c1a792] text-[#c1a792] pb-1 text-xs font-bold tracking-[0.15em] uppercase hover:text-white transition-colors">Inquire Now</a>
                     </div>
                 </div>
 
@@ -1129,7 +1330,7 @@ setInterval(() => {
                             <li>&bull; Videography Coverage</li>
                             <li>&bull; VIP Guest Management</li>
                         </ul>
-                        <button class="border-b border-[#c1a792] text-[#c1a792] pb-1 text-xs font-bold tracking-[0.15em] uppercase hover:text-white transition-colors">Inquire Now</button>
+                        <a href="contact.html" class="border-b border-[#c1a792] text-[#c1a792] pb-1 text-xs font-bold tracking-[0.15em] uppercase hover:text-white transition-colors">Inquire Now</a>
                     </div>
                 </div>
 
@@ -1152,7 +1353,7 @@ setInterval(() => {
                             <li>&bull; Cake & Hampers</li>
                             <li>&bull; End-to-End Coordination</li>
                         </ul>
-                        <button class="border-b border-[#c1a792] text-[#c1a792] pb-1 text-xs font-bold tracking-[0.15em] uppercase hover:text-white transition-colors">Inquire Now</button>
+                        <a href="contact.html" class="border-b border-[#c1a792] text-[#c1a792] pb-1 text-xs font-bold tracking-[0.15em] uppercase hover:text-white transition-colors">Inquire Now</a>
                     </div>
                 </div>
 
@@ -1491,37 +1692,42 @@ setInterval(() => {
                         <p class="font-sans font-light text-ui-light/80 text-sm leading-relaxed">+91 8905464094<br>+91 9588229227<br>khalsa.events01@gmail.com</p>
                     </div>
                 </div>
+<!-- Add 'novalidate' to stop default browser tooltips -->
+<form id="contactForm" class="space-y-8" novalidate>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="relative">
+            <input type="text" id="name" class="peer w-full border-b border-ui-light/30 py-2 bg-transparent text-ui-cream focus:outline-none focus:border-ui-sage transition-colors placeholder-transparent" placeholder="Name">
+            <label for="name" class="absolute left-0 -top-3.5 text-xs font-sans tracking-widest uppercase text-ui-light/50 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-2 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-ui-sage">Name</label>
+        </div>
+        <div class="relative">
+            <input type="tel" id="phone" class="peer w-full border-b border-ui-light/30 py-2 bg-transparent text-ui-cream focus:outline-none focus:border-ui-sage transition-colors placeholder-transparent" placeholder="Phone">
+            <label for="phone" class="absolute left-0 -top-3.5 text-xs font-sans tracking-widest uppercase text-ui-light/50 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-2 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-ui-sage">Phone</label>
+        </div>
+    </div>
+    <div class="relative">
+        <select id="eventType" class="w-full border-b border-ui-light/30 py-2 bg-transparent text-ui-cream focus:outline-none focus:border-ui-sage transition-colors appearance-none font-sans font-light text-lg">
+            <option value="" disabled selected class="text-ui-dark">Select Event Type</option>
+            <option value="wedding" class="text-ui-dark">Full Wedding Planning</option>
+            <option value="prewedding" class="text-ui-dark">Haldi / Mehendi</option>
+            <option value="corporate" class="text-ui-dark">Corporate Gala</option>
+            <option value="party" class="text-ui-dark">Private Party</option>
+        </select>
+    </div>
+    <div class="relative pt-4">
+        <textarea id="message" rows="1" class="peer w-full border-b border-ui-light/30 py-2 bg-transparent text-ui-cream focus:outline-none focus:border-ui-sage transition-colors placeholder-transparent resize-none" placeholder="Message"></textarea>
+        <label for="message" class="absolute left-0 top-0 text-xs font-sans tracking-widest uppercase text-ui-light/50 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-6 peer-focus:top-0 peer-focus:text-xs peer-focus:text-ui-sage">Tell us about your vision &amp; budget</label>
+    </div>
+    
+    <!-- NEW: Message Container for Validation & Success Feedback -->
+    <div id="formMessage" class="hidden text-sm font-sans py-2 px-4 rounded-lg transition-all duration-300"></div>
 
-                <form class="space-y-8">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div class="relative">
-                            <input type="text" id="name" class="peer w-full border-b border-ui-light/30 py-2 bg-transparent text-ui-cream focus:outline-none focus:border-ui-sage transition-colors placeholder-transparent" placeholder="Name">
-                            <label for="name" class="absolute left-0 -top-3.5 text-xs font-sans tracking-widest uppercase text-ui-light/50 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-2 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-ui-sage">Name</label>
-                        </div>
-                        <div class="relative">
-                            <input type="tel" id="phone" class="peer w-full border-b border-ui-light/30 py-2 bg-transparent text-ui-cream focus:outline-none focus:border-ui-sage transition-colors placeholder-transparent" placeholder="Phone">
-                            <label for="phone" class="absolute left-0 -top-3.5 text-xs font-sans tracking-widest uppercase text-ui-light/50 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-2 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-ui-sage">Phone</label>
-                        </div>
-                    </div>
-                    <div class="relative">
-                        <select class="w-full border-b border-ui-light/30 py-2 bg-transparent text-ui-cream focus:outline-none focus:border-ui-sage transition-colors appearance-none font-sans font-light text-lg">
-                            <option value="" disabled selected class="text-ui-dark">Select Event Type</option>
-                            <option value="wedding" class="text-ui-dark">Full Wedding Planning</option>
-                            <option value="prewedding" class="text-ui-dark">Haldi / Mehendi</option>
-                            <option value="corporate" class="text-ui-dark">Corporate Gala</option>
-                            <option value="party" class="text-ui-dark">Private Party</option>
-                        </select>
-                    </div>
-                    <div class="relative pt-4">
-                        <textarea id="message" rows="1" class="peer w-full border-b border-ui-light/30 py-2 bg-transparent text-ui-cream focus:outline-none focus:border-ui-sage transition-colors placeholder-transparent resize-none" placeholder="Message"></textarea>
-                        <label for="message" class="absolute left-0 top-0 text-xs font-sans tracking-widest uppercase text-ui-light/50 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-6 peer-focus:top-0 peer-focus:text-xs peer-focus:text-ui-sage">Tell us about your vision &amp; budget</label>
-                    </div>
-                    <div class="pt-4 magnetic-btn" data-cursor="hover">
-                        <button type="button" class="magnetic-btn-inner w-full px-8 bg-ui-cream text-ui-dark py-5 rounded-xl font-sans font-bold tracking-[0.2em] uppercase hover:bg-ui-sage hover:text-ui-cream transition-colors text-xs">
-                            Submit Inquiry
-                        </button>
-                    </div>
-                </form>
+    <div class="pt-2 " data-cursor="hover">
+        <button type="submit" id="submitBtn" class=" w-full px-8 bg-ui-cream text-ui-dark py-5 rounded-xl font-sans font-bold tracking-[0.2em] uppercase hover:bg-ui-sage hover:text-ui-cream transition-colors text-xs">
+            Submit Inquiry
+        </button>
+    </div>
+</form>
+            
             </div>
 
             <div class="lg:w-1/2 h-[500px] lg:h-auto overflow-hidden gs-scale-in ">
@@ -1543,7 +1749,7 @@ setInterval(() => {
         <div class="container mx-auto px-6 lg:px-12">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
                 <div class="lg:col-span-2">
-                     <a href="#" class="logo-container flex items-center gap-3">
+                     <a href="index.html" class="logo-container flex items-center gap-3">
             <!-- HTC Text with large, bold font -->
             <img src="logo.png" alt="logo_khalsa" class="h-14 w-14" />
             
@@ -1551,7 +1757,7 @@ setInterval(() => {
             <div class="logo-separator w-px h-10 bg-[#263122] opacity-30 mx-1"></div>
             
             <!-- Tagline -->
-            <div class="logo-tagline text-white font-sans text-xs leading-tight tracking-widest text-[#263122] uppercase">
+            <div class="logo-tagline font-sans text-xs leading-tight tracking-widest text-black uppercase">
                 <span class="block">Khalsa Events</span>
                 <span class="block">Since 1996</span>
             </div>
@@ -1575,11 +1781,10 @@ setInterval(() => {
                 <div>
                     <h5 class="font-sans font-bold text-xs tracking-[0.2em] uppercase text-ui-sage mb-6">Navigation</h5>
                     <ul class="space-y-4 font-sans font-medium text-sm">
-                        <li><a href="#about" class="hover:text-ui-sage transition-colors cursor-link" data-cursor="hover">Our Story</a></li>
-                        <li><a href="#services" class="hover:text-ui-sage transition-colors cursor-link" data-cursor="hover">Services &amp; Pricing</a></li>
-                        <li><a href="#gallery" class="hover:text-ui-sage transition-colors cursor-link" data-cursor="hover">Portfolio</a></li>
-                        <li><a href="#process" class="hover:text-ui-sage transition-colors cursor-link" data-cursor="hover">The Experience</a></li>
-                        <li><a href="#faq" class="hover:text-ui-sage transition-colors cursor-link" data-cursor="hover">FAQ</a></li>
+                        <li><a href="about.html" class="hover:text-ui-sage transition-colors cursor-link" data-cursor="hover">Our Story</a></li>
+                        <li><a href="services.html" class="hover:text-ui-sage transition-colors cursor-link" data-cursor="hover">Services &amp; Pricing</a></li>
+                        <li><a href="portfolio.html" class="hover:text-ui-sage transition-colors cursor-link" data-cursor="hover">Portfolio</a></li>
+                        <li><a href="contact.html" class="hover:text-ui-sage transition-colors cursor-link" data-cursor="hover">The Experience</a></li>
                     </ul>
                 </div>
 
@@ -1604,66 +1809,192 @@ setInterval(() => {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
 <script>
+
 document.addEventListener("DOMContentLoaded", () => {
-    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-    const mobileMenu = document.getElementById("mobile-menu");
-    const line1 = document.getElementById("line-1");
-    const line2 = document.getElementById("line-2");
-    const mobileLinks = document.querySelectorAll(".mobile-link");
 
-    function openMenu() {
-        mobileMenu.classList.remove("opacity-0", "pointer-events-none");
-        line1.classList.add("rotate-45", "translate-y-[3px]");
-        line2.classList.add("-rotate-45", "-translate-y-[3px]");
-        document.body.classList.add("overflow-hidden");
-    }
+    const nav =
+        document.getElementById("main-nav");
 
-    function closeMenu() {
-        mobileMenu.classList.add("opacity-0", "pointer-events-none");
-        line1.classList.remove("rotate-45", "translate-y-[3px]");
-        line2.classList.remove("-rotate-45", "-translate-y-[3px]");
-        document.body.classList.remove("overflow-hidden");
-    }
+    const mobileMenuBtn =
+        document.getElementById("mobile-menu-btn");
 
-    function toggleMenu() {
-        if (mobileMenu.classList.contains("opacity-0")) {
-            openMenu();
+    const mobileMenu =
+        document.getElementById("mobile-menu");
+
+    const mobileLinks =
+        document.querySelectorAll(".mobile-link");
+
+
+    let mobileMenuOpen = false;
+
+
+    /* =====================================================
+       NAVBAR SCROLL
+    ===================================================== */
+
+    function updateNavbar() {
+
+        if (!nav) return;
+
+        if (window.scrollY > 10) {
+
+            nav.classList.add("scrolled");
+
         } else {
-            closeMenu();
+
+            nav.classList.remove("scrolled");
+
         }
+
     }
 
-    mobileMenuBtn.addEventListener("click", toggleMenu);
+
+    window.addEventListener(
+        "scroll",
+        updateNavbar,
+        { passive: true }
+    );
+
+
+    updateNavbar();
+
+
+    /* =====================================================
+       OPEN MOBILE MENU
+    ===================================================== */
+
+    function openMobileMenu() {
+
+        mobileMenuOpen = true;
+
+        mobileMenu.classList.add("active");
+
+        mobileMenuBtn.classList.add("active");
+
+        mobileMenuBtn.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+
+        mobileMenuBtn.setAttribute(
+            "aria-label",
+            "Close menu"
+        );
+
+        document.body.style.overflow = "hidden";
+
+
+        if (window.lenis) {
+            window.lenis.stop();
+        }
+
+    }
+
+
+    /* =====================================================
+       CLOSE MOBILE MENU
+    ===================================================== */
+
+    function closeMobileMenu() {
+
+        mobileMenuOpen = false;
+
+        mobileMenu.classList.remove("active");
+
+        mobileMenuBtn.classList.remove("active");
+
+        mobileMenuBtn.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        mobileMenuBtn.setAttribute(
+            "aria-label",
+            "Open menu"
+        );
+
+        document.body.style.overflow = "";
+
+
+        if (window.lenis) {
+            window.lenis.start();
+        }
+
+    }
+
+
+    /* =====================================================
+       TOGGLE
+    ===================================================== */
+
+    mobileMenuBtn.addEventListener(
+        "click",
+        (e) => {
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            if (mobileMenuOpen) {
+
+                closeMobileMenu();
+
+            } else {
+
+                openMobileMenu();
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       CLOSE ON LINK CLICK
+    ===================================================== */
 
     mobileLinks.forEach(link => {
-        link.addEventListener("click", closeMenu);
+
+        link.addEventListener(
+            "click",
+            () => {
+
+                closeMobileMenu();
+
+            }
+        );
+
     });
 
-    // Close menu when clicking outside
-    document.addEventListener("click", (e) => {
-        if (
-            !mobileMenu.contains(e.target) &&
-            !mobileMenuBtn.contains(e.target) &&
-            !mobileMenu.classList.contains("opacity-0")
-        ) {
-            closeMenu();
-        }
-    });
 
-    // Close menu on Escape key
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-            closeMenu();
+    /* =====================================================
+       ESCAPE
+    ===================================================== */
+
+    document.addEventListener(
+        "keydown",
+        (e) => {
+
+            if (
+                e.key === "Escape" &&
+                mobileMenuOpen
+            ) {
+
+                closeMobileMenu();
+
+            }
+
         }
-    });
+    );
+
 });
+
 </script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             gsap.registerPlugin(ScrollTrigger);
 
             /* 1. SMOOTH SCROLLING (Lenis) */
-            const lenis = new Lenis({
+            window.lenis = new Lenis({
                 duration: 1.2,
                 easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
                 direction: 'vertical',
@@ -1914,25 +2245,6 @@ mm.add("(max-width: 1023px)", () => {
                 yPercent: 20, ease: "none"
             });
 
-            /* 10. MOBILE MENU TOGGLE */
-            const mobileBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            let isMenuOpen = false;
-
-            mobileBtn.addEventListener('click', () => {
-                isMenuOpen = !isMenuOpen;
-                mobileMenu.classList.toggle('-translate-y-full', !isMenuOpen);
-                if (isMenuOpen) lenis.stop(); else lenis.start();
-            });
-
-            document.querySelectorAll('.mobile-link').forEach(link => {
-                link.addEventListener('click', () => {
-                    isMenuOpen = false;
-                    mobileMenu.classList.add('-translate-y-full');
-                    lenis.start();
-                });
-            });
-
             /* 11. CUSTOM LIGHTBOX */
             const lightbox = document.getElementById('custom-lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
@@ -2021,6 +2333,106 @@ setInterval(() => {
   }, 700);
 
 }, 2500);
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formMessage = document.getElementById('formMessage');
+
+    // Helper function to display messages
+    function showMessage(msg, isError = false) {
+        formMessage.textContent = msg;
+        formMessage.classList.remove('hidden', 'bg-red-500/10', 'text-red-400', 'bg-green-500/10', 'text-green-400');
+        
+        if (isError) {
+            formMessage.classList.add('bg-red-500/10', 'text-red-400'); // Tailwind classes for Error styling
+        } else {
+            formMessage.classList.add('bg-green-500/10', 'text-green-400'); // Tailwind classes for Success styling
+        }
+    }
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // 1. Get field values
+        const nameInput = document.getElementById('name').value.trim();
+        const phoneInput = document.getElementById('phone').value.trim();
+        const eventTypeInput = document.getElementById('eventType').value;
+        const msgInput = document.getElementById('message').value.trim();
+
+        // 2. Hide previous messages
+        formMessage.classList.add('hidden');
+
+        // 3. VALIDATION LOGIC
+        if (nameInput.length < 3) {
+            showMessage("Name must be at least 3 characters long.", true);
+            return; // Stop execution
+        }
+
+        // Regex: Starts with 6, 7, 8, or 9, followed by exactly 9 digits (total 10 digits)
+        const phoneRegex = /^[6-9]\d{9}$/;
+        if (!phoneRegex.test(phoneInput)) {
+            showMessage("Please enter a valid 10-digit mobile number starting with 6-9.", true);
+            return; // Stop execution
+        }
+
+        if (!eventTypeInput) {
+            showMessage("Please select an event type.", true);
+            return; // Stop execution
+        }
+        
+        if (msgInput.length === 0) {
+            showMessage("Please tell us about your vision & budget.", true);
+            return; // Stop execution
+        }
+
+        // 4. PREPARE FOR SUBMISSION
+        const originalBtnText = submitBtn.innerText;
+        submitBtn.innerText = 'Submitting...';
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+        const formData = {
+            name: nameInput,
+            phone: phoneInput,
+            eventType: eventTypeInput,
+            message: msgInput
+        };
+
+        // REPLACE WITH YOUR ACTUAL GOOGLE APPS SCRIPT WEB APP URL
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwiHHmVNoxC-Xn7KNnL79m6FN4Zu5AIGPJoogUpS2K2pqgD9tluUWpLtm7IDXNIfpc/exec'; 
+
+        // 5. SEND DATA
+        fetch(scriptURL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'text/plain;charset=utf-8', 
+            },
+            body: JSON.stringify(formData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.result === 'success') {
+                showMessage("Thank you! Your inquiry has been submitted successfully.");
+                form.reset(); // Clear the form fields
+            } else {
+                showMessage("Oops! Something went wrong on the server. Please try again.", true);
+                console.error(data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Error!', error.message);
+            showMessage("A network error occurred. Please check your connection and try again.", true);
+        })
+        .finally(() => {
+            // Restore button to original state
+            submitBtn.innerText = originalBtnText;
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        });
+    });
+});
 </script>
 </body>
 </html>

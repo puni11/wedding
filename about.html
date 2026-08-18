@@ -216,7 +216,291 @@
         /* Top Piece (Background Map): Tab sticking DOWN */
        
     </style>
+<style>
 
+#main-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 200;
+
+    background: transparent;
+
+    transition:
+        background-color .35s ease,
+        box-shadow .35s ease,
+        backdrop-filter .35s ease;
+}
+
+
+/* Desktop after scroll */
+
+#main-nav.scrolled {
+    background: rgba(38, 49, 34, .96);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+
+#nav-container {
+    max-width: 1280px;
+    margin: 16px auto 0;
+
+    padding: 16px 32px;
+
+    transition:
+        margin .35s ease,
+        padding .35s ease;
+}
+
+
+#main-nav.scrolled #nav-container {
+    margin-top: 0;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+
+/* =========================================================
+   MOBILE NAVBAR
+========================================================= */
+
+@media (max-width: 1024px) {
+
+    #main-nav {
+        background: #263122;
+
+        box-shadow: 0 6px 25px rgba(0, 0, 0, .2);
+
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+    }
+
+    #main-nav.scrolled {
+        background: #263122;
+    }
+
+    #nav-container {
+        margin-top: 0;
+        padding: 10px 16px;
+    }
+
+    #nav-container img {
+        width: 48px;
+        height: 48px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+#mobile-menu {
+    position: fixed;
+    inset: 0;
+
+    width: 100vw;
+    height: 100dvh;
+
+    background: #263122;
+
+    z-index: 100;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-100%);
+
+    transition:
+        opacity .35s ease,
+        transform .45s cubic-bezier(.19,1,.22,1),
+        visibility .35s ease;
+}
+
+
+#mobile-menu.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+
+.mobile-menu-inner {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 28px;
+
+    padding: 80px 20px 40px;
+}
+
+
+/* =========================================================
+   HAMBURGER
+========================================================= */
+
+#mobile-menu-btn {
+    display: none;
+
+    position: relative;
+    z-index: 200;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+    margin: 0;
+
+    border: 0;
+    background: transparent;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+
+    cursor: pointer;
+}
+
+#mobile-menu-btn span {
+    display: block;
+
+    position: absolute;
+
+    width: 28px;
+    height: 2px;
+
+    left: 8px;
+
+    background: #fff;
+
+    transform-origin: center;
+
+    transition:
+        transform .3s ease,
+        opacity .3s ease;
+}
+
+#mobile-menu-btn #line-1 {
+    transform: translateY(-4px);
+}
+
+#mobile-menu-btn #line-2 {
+    transform: translateY(4px);
+}
+
+
+/* HAMBURGER -> X */
+
+#mobile-menu-btn.active #line-1 {
+    transform: rotate(45deg);
+}
+
+#mobile-menu-btn.active #line-2 {
+    transform: rotate(-45deg);
+}
+
+
+/* MOBILE ONLY */
+
+@media (max-width: 1023px) {
+
+    #mobile-menu-btn {
+        display: flex;
+    }
+
+}
+
+
+/* NEVER SHOW ON DESKTOP */
+
+@media (min-width: 1024px) {
+
+    #mobile-menu-btn {
+        display: none !important;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE LINKS
+========================================================= */
+
+.mobile-link {
+    position: relative;
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 24px;
+    font-weight: 500;
+
+    transition: color .3s ease;
+}
+
+
+.mobile-link:hover {
+    color: #bef264;
+}
+
+
+.mobile-link::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: -7px;
+
+    width: 0;
+    height: 2px;
+
+    background: #bef264;
+
+    transform: translateX(-50%);
+
+    transition: width .3s ease;
+}
+
+
+.mobile-link:hover::after {
+    width: 100%;
+}
+
+
+@media (max-width: 480px) {
+
+    #nav-container {
+        padding: 8px 14px;
+    }
+
+    #nav-container img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .mobile-link {
+        font-size: 22px;
+    }
+
+}
+
+</style>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -263,62 +547,194 @@
 <div class="">
     
     <!-- Original main-nav container, kept fixed but with design updates -->
-  <nav class="fixed w-full z-50 transition-all duration-500 top-0" id="main-nav">
-    <!-- Flex container for the nav bar elements -->
-    <div class="mx-4 mt-4 lg:mx-8 lg:mt-6 py-4 px-2 lg:px-10 flex justify-between items-center relative z-50">
-        
-        <!-- Left Section: Logo -->
-        <a href="#" class="logo-container flex items-center gap-3">
-            <!-- HTC Text with large, bold font -->
-            <img src="logo.png" alt="logo_khalsa" class="h-14 w-14" />
-            
-            <!-- Vertical Line Separator -->
-            <div class="logo-separator w-px h-10 bg-white opacity-30 mx-1"></div>
-            
-            <!-- Tagline -->
-            <div class="logo-tagline text-white font-sans text-xs leading-tight tracking-widest font-light uppercase">
-                <span class="block">Khalsa Events</span>
-                <span class="block">Since 1996</span>
+  <nav id="main-nav">
+
+    <div id="nav-container"
+         class="flex items-center justify-between">
+
+
+        <!-- LOGO -->
+
+        <a href="index.html"
+           class="flex items-center gap-3 shrink-0">
+
+            <img
+                src="logo.png"
+                alt="Khalsa Events"
+                class="w-14 h-14 object-contain"
+            >
+
+            <div class="w-px h-10 bg-white/30"></div>
+
+            <div class="text-white uppercase tracking-widest text-[11px] leading-tight">
+
+                <div>Khalsa Events</div>
+
+                <div>Since 1996</div>
+
             </div>
+
         </a>
 
-        <!-- Center Section: Menu links capsule (Only visible on large screens) -->
-        <div class="hidden lg:block">
-            <!-- Capsule container with frosted glass effect -->
-            <div class="links-capsule rounded-full backdrop-blur-md bg-gray-700/30 px-16 py-4 flex items-center space-x-12 border border-white/10 shadow-lg">
-                <a href="about.html" class="text-sm text-white font-sans font-medium hover:text-lime-300 transition-colors">About Us</a>
-                <a href="services.html" class="text-sm text-white font-sans font-medium hover:text-lime-300 transition-colors">Services</a>
-                <a href="portfolio.html" class="text-sm text-white font-sans font-medium hover:text-lime-300 transition-colors">Portfolio</a>
-                <a href="contact.html" class="text-sm text-white font-sans font-medium hover:text-lime-300 transition-colors">Contact Us</a>
+
+        <!-- DESKTOP MENU -->
+
+        <div class="hidden lg:flex">
+
+            <div
+                class="rounded-full
+                       bg-white/10
+                       backdrop-blur-xl
+                       border border-white/10
+                       px-12 py-4
+                       flex items-center gap-10">
+
+
+                <a
+                    href="about.html"
+                    class="text-white hover:text-lime-300 transition duration-300">
+
+                    About Us
+
+                </a>
+
+
+                <a
+                    href="services.html"
+                    class="text-white hover:text-lime-300 transition duration-300">
+
+                    Services
+
+                </a>
+
+
+                <a
+                    href="portfolio.html"
+                    class="text-white hover:text-lime-300 transition duration-300">
+
+                    Portfolio
+
+                </a>
+
+
+                <a
+                    href="contact.html"
+                    class="text-white hover:text-lime-300 transition duration-300">
+
+                    Contact
+
+                </a>
+
             </div>
+
         </div>
 
-        <!-- Right Section: Consultation button -->
-        <div class="hidden lg:block magnetic-btn" data-cursor="hover">
-            <a href="#contact" class="magnetic-btn-inner inline-block bg-[#D9C27E] text-gray-950 px-10 py-3.5 rounded-full text-sm font-sans font-semibold transition-colors duration-300 hover:bg-lime-300">
+
+        <!-- DESKTOP CTA -->
+
+        <div class="hidden lg:block">
+
+            <a
+                href="contact.html"
+                class="bg-[#D9C27E]
+                       text-gray-900
+                       px-8 py-3
+                       rounded-full
+                       font-semibold
+                       hover:bg-lime-300
+                       transition">
+
                 Request Terms
+
             </a>
+
         </div>
 
-        <!-- Mobile: Hamburger Menu Button -->
-        <button class="lg:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 cursor-pointer z-50 group" id="mobile-menu-btn">
-            <span class="w-6 h-px bg-white transition-all duration-300 origin-center" id="line-1"></span>
-            <span class="w-6 h-px bg-white transition-all duration-300 origin-center" id="line-2"></span>
+
+        <!-- MOBILE HAMBURGER -->
+
+        <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            class="lg:hidden">
+
+            <span id="line-1"></span>
+
+            <span id="line-2"></span>
+
         </button>
+
     </div>
 
-    <!-- Mobile Menu Overlay (Hidden by default) -->
-    <div id="mobile-menu" class="fixed inset-0 bg-[#263122] flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 z-40">
-        <div class="flex flex-col items-center space-y-6">
-           <a href="about.html" class="text-sm text-white font-sans font-medium hover:text-lime-300 transition-colors">About Us</a>
-                <a href="services.html" class="text-sm text-white font-sans font-medium hover:text-lime-300 transition-colors">Services</a>
-                <a href="portfolio.html" class="text-sm text-white font-sans font-medium hover:text-lime-300 transition-colors">Portfolio</a>
-            <a href="contact.html" class="mobile-link mt-8 inline-block bg-[#D9C27E] text-gray-950 px-10 py-3.5 rounded-full text-lg font-sans font-semibold transition-colors duration-300 hover:bg-lime-300">
-                Request Terms
-            </a>
-        </div>
-    </div>
 </nav>
+
+
+<!-- =========================================================
+     MOBILE MENU
+     IMPORTANT: OUTSIDE NAV
+========================================================= -->
+
+<div id="mobile-menu">
+
+    <div class="mobile-menu-inner">
+
+
+        <a
+            href="about.html"
+            class="mobile-link">
+
+            About Us
+
+        </a>
+
+
+        <a
+            href="services.html"
+            class="mobile-link">
+
+            Services
+
+        </a>
+
+
+        <a
+            href="portfolio.html"
+            class="mobile-link">
+
+            Portfolio
+
+        </a>
+
+
+        <a
+            href="contact.html"
+            class="mobile-link">
+
+            Contact
+
+        </a>
+
+
+        <a
+            href="contact.html"
+            class="mobile-link mt-4
+                   bg-[#D9C27E]
+                   text-gray-900
+                   px-8 py-3
+                   rounded-full
+                   font-semibold
+                   hover:bg-lime-300
+                   transition">
+
+            Request Terms
+
+        </a>
+
+    </div>
+
+</div>
 
 </div>
 <div class="grid md:grid-cols-2 min-h-screen bg-white text-black">
@@ -585,11 +1001,11 @@
     </div>
 </section>
     <!-- SECTION 14: MEGA FOOTER -->
-    <footer class="bg-ui-bg text-ui-dark pt-32 pb-12 border-t border-ui-dark/10">
+  <footer class="bg-ui-bg text-ui-dark pt-32 pb-12 border-t border-ui-dark/10">
         <div class="container mx-auto px-6 lg:px-12">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
                 <div class="lg:col-span-2">
-                     <a href="#" class="logo-container flex items-center gap-3">
+                     <a href="/" class="logo-container flex items-center gap-3">
             <!-- HTC Text with large, bold font -->
             <img src="logo.png" alt="logo_khalsa" class="h-14 w-14" />
             
@@ -621,11 +1037,10 @@
                 <div>
                     <h5 class="font-sans font-bold text-xs tracking-[0.2em] uppercase text-ui-sage mb-6">Navigation</h5>
                     <ul class="space-y-4 font-sans font-medium text-sm">
-                        <li><a href="#about" class="hover:text-ui-sage transition-colors cursor-link" data-cursor="hover">Our Story</a></li>
-                        <li><a href="#services" class="hover:text-ui-sage transition-colors cursor-link" data-cursor="hover">Services &amp; Pricing</a></li>
-                        <li><a href="#gallery" class="hover:text-ui-sage transition-colors cursor-link" data-cursor="hover">Portfolio</a></li>
-                        <li><a href="#process" class="hover:text-ui-sage transition-colors cursor-link" data-cursor="hover">The Experience</a></li>
-                        <li><a href="#faq" class="hover:text-ui-sage transition-colors cursor-link" data-cursor="hover">FAQ</a></li>
+                        <li><a href="about.html" class="hover:text-ui-sage transition-colors cursor-link" data-cursor="hover">Our Story</a></li>
+                        <li><a href="services.html" class="hover:text-ui-sage transition-colors cursor-link" data-cursor="hover">Services &amp; Pricing</a></li>
+                        <li><a href="portfolio.html" class="hover:text-ui-sage transition-colors cursor-link" data-cursor="hover">Portfolio</a></li>
+                        <li><a href="contact.html" class="hover:text-ui-sage transition-colors cursor-link" data-cursor="hover">The Experience</a></li>
                     </ul>
                 </div>
 
@@ -650,61 +1065,185 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
 <script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const nav = document.getElementById("main-nav");
-        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-        const mobileMenu = document.getElementById("mobile-menu");
-        const line1 = document.getElementById("line-1");
-        const line2 = document.getElementById("line-2");
-        const mobileLinks = document.querySelectorAll(".mobile-link");
 
-        // 1. Scroll effect for Navbar (100vh)
-        window.addEventListener("scroll", () => {
-            // Get screen height
-            const screenHeight = window.innerHeight;
-            
-            if (window.scrollY > screenHeight) {
-                // Add bg color class when scrolled past 100vh
-                nav.classList.add("bg-[#263122]", "shadow-lg");
-                // Optional: remove top padding/margins to make it sit flush against the top
-                nav.querySelector("div").classList.remove("mt-4", "lg:mt-6");
-            } else {
-                // Remove bg color class when back at the top
-                nav.classList.remove("bg-[#263122]", "shadow-lg");
-                nav.querySelector("div").classList.add("mt-4", "lg:mt-6");
-            }
-        });
+document.addEventListener("DOMContentLoaded", () => {
 
-        // 2. Mobile Menu Toggle
-        function toggleMenu() {
-            const isClosed = mobileMenu.classList.contains("opacity-0");
-            
-            if (isClosed) {
-                // Open menu
-                mobileMenu.classList.remove("opacity-0", "pointer-events-none");
-                // Animate hamburger to 'X'
-                line1.classList.add("rotate-45", "translate-y-1");
-                line2.classList.add("-rotate-45", "-translate-y-[0.3rem]");
-            } else {
-                // Close menu
-                mobileMenu.classList.add("opacity-0", "pointer-events-none");
-                // Revert hamburger
-                line1.classList.remove("rotate-45", "translate-y-1");
-                line2.classList.remove("-rotate-45", "-translate-y-[0.3rem]");
-            }
+    const nav =
+        document.getElementById("main-nav");
+
+    const mobileMenuBtn =
+        document.getElementById("mobile-menu-btn");
+
+    const mobileMenu =
+        document.getElementById("mobile-menu");
+
+    const mobileLinks =
+        document.querySelectorAll(".mobile-link");
+
+
+    let mobileMenuOpen = false;
+
+
+    /* =====================================================
+       NAVBAR SCROLL
+    ===================================================== */
+
+    function updateNavbar() {
+
+        if (!nav) return;
+
+        if (window.scrollY > 10) {
+
+            nav.classList.add("scrolled");
+
+        } else {
+
+            nav.classList.remove("scrolled");
+
         }
 
-        mobileMenuBtn.addEventListener("click", toggleMenu);
+    }
 
-        // Optional: Close menu when a link is clicked
-        mobileLinks.forEach(link => {
-            link.addEventListener("click", () => {
-                if (!mobileMenu.classList.contains("opacity-0")) {
-                    toggleMenu();
-                }
-            });
-        });
+
+    window.addEventListener(
+        "scroll",
+        updateNavbar,
+        { passive: true }
+    );
+
+
+    updateNavbar();
+
+
+    /* =====================================================
+       OPEN MOBILE MENU
+    ===================================================== */
+
+    function openMobileMenu() {
+
+        mobileMenuOpen = true;
+
+        mobileMenu.classList.add("active");
+
+        mobileMenuBtn.classList.add("active");
+
+        mobileMenuBtn.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+
+        mobileMenuBtn.setAttribute(
+            "aria-label",
+            "Close menu"
+        );
+
+        document.body.style.overflow = "hidden";
+
+
+        if (window.lenis) {
+            window.lenis.stop();
+        }
+
+    }
+
+
+    /* =====================================================
+       CLOSE MOBILE MENU
+    ===================================================== */
+
+    function closeMobileMenu() {
+
+        mobileMenuOpen = false;
+
+        mobileMenu.classList.remove("active");
+
+        mobileMenuBtn.classList.remove("active");
+
+        mobileMenuBtn.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        mobileMenuBtn.setAttribute(
+            "aria-label",
+            "Open menu"
+        );
+
+        document.body.style.overflow = "";
+
+
+        if (window.lenis) {
+            window.lenis.start();
+        }
+
+    }
+
+
+    /* =====================================================
+       TOGGLE
+    ===================================================== */
+
+    mobileMenuBtn.addEventListener(
+        "click",
+        (e) => {
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            if (mobileMenuOpen) {
+
+                closeMobileMenu();
+
+            } else {
+
+                openMobileMenu();
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       CLOSE ON LINK CLICK
+    ===================================================== */
+
+    mobileLinks.forEach(link => {
+
+        link.addEventListener(
+            "click",
+            () => {
+
+                closeMobileMenu();
+
+            }
+        );
+
     });
+
+
+    /* =====================================================
+       ESCAPE
+    ===================================================== */
+
+    document.addEventListener(
+        "keydown",
+        (e) => {
+
+            if (
+                e.key === "Escape" &&
+                mobileMenuOpen
+            ) {
+
+                closeMobileMenu();
+
+            }
+
+        }
+    );
+
+});
+
 </script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
